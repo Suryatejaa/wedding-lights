@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Aarav weds Meera</title>
+  <meta name="description" content="You are warmly invited to the wedding of Aarav &amp; Meera — 14 February 2026, Jaipur." />
+  <meta property="og:title" content="Aarav weds Meera" />
+  <meta property="og:description" content="Join us on 14 February 2026 at Rambagh Palace, Jaipur." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --night:    #140d1c;
+      --night-2:  #1c1228;
+      --night-3:  #0e0814;
+      --cream:    #f2dfc0;
+      --cream-dim:#baa88a;
+      --rose:     #c4829a;
+      --gold:     #ffc832;
+      --gold-2:   #ffa800;
+      --gold-dim: #8a6018;
+      --wire:     #3d2654;
+      --card-bg:  rgba(28,14,44,0.92);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--night);
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    body.locked { overflow: hidden; }
+
+    /* ── Intro overlay ── */
+    #intro-overlay {
+      position: fixed; inset: 0; z-index: 9000;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--night-3);
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+    #intro-overlay.away { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .intro-card {
+      position: relative;
+      width: min(480px, 92vw);
+      background: var(--card-bg);
+      border: 1px solid rgba(255,200,50,0.15);
+      border-radius: 20px;
+      padding: 60px 40px 44px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 80px rgba(255,180,20,0.07), 0 0 200px rgba(120,60,200,0.05);
+    }
+
+    /* arc of intro bulbs */
+    .intro-arc {
+      position: absolute;
+      top: -28px; left: 50%;
+      transform: translateX(-50%);
+      width: 88%; height: 56px;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .intro-sublabel {
+      font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--rose); margin-bottom: 14px;
+    }
+    .intro-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 8vw, 3.2rem);
+      font-weight: 300; line-height: 1.1;
+      color: var(--cream); margin-bottom: 8px;
+    }
+    .intro-title em { font-style: italic; color: var(--gold); }
+    .intro-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem; font-style: italic;
+      color: var(--cream-dim); margin-bottom: 32px;
+    }
+    .open-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--cream-dim);
+      background: none;
+      border: 1px solid rgba(255,200,50,0.25);
+      border-radius: 50px; padding: 13px 30px;
+      cursor: pointer;
+      transition: border-color 0.3s, color 0.3s, box-shadow 0.3s;
+    }
+    .open-btn:hover, .open-btn:focus-visible {
+      border-color: var(--gold); color: var(--gold);
+      box-shadow: 0 0 22px rgba(255,200,50,0.15);
+      outline: none;
+    }
+    .open-btn svg { width: 12px; height: 12px; fill: currentColor; }
+
+    /* ── Page wrapper ── */
+    #page-wrapper { position: relative; width: 100%; }
+
+    /* ── Light-string SVG ── */
+    #light-string {
+      position: absolute; top: 0; left: 0;
+      width: 100%; pointer-events: none; z-index: 1;
+    }
+
+    /* ── Sections ── */
+    .section { position: relative; z-index: 2; width: 100%; }
+
+    /* ── Hero ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 80px 24px;
+      overflow: hidden;
+    }
+    /* Hero background image */
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      pointer-events: none;
+    }
+    .hero-bg img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      display: block;
+      opacity: 0.45;
+    }
+    /* Gradient overlay — darkens edges, keeps centre readable */
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 50%,
+          rgba(20,13,28,0.30) 0%,
+          rgba(20,13,28,0.72) 70%,
+          rgba(20,13,28,0.92) 100%),
+        linear-gradient(to bottom,
+          rgba(20,13,28,0.55) 0%,
+          rgba(20,13,28,0.20) 40%,
+          rgba(20,13,28,0.20) 60%,
+          rgba(20,13,28,0.80) 100%);
+    }
+    /* All direct hero children float above the bg */
+    #hero > *:not(.hero-bg) { position: relative; z-index: 1; }
+    .hero-label {
+      font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--rose); margin-bottom: 22px;
+    }
+    .hero-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.4rem, 13vw, 7.5rem);
+      font-weight: 300; line-height: 1;
+      color: var(--cream); margin-bottom: 24px;
+    }
+    .hero-names em { font-style: italic; color: var(--gold); }
+    .hero-amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 6vw, 3rem);
+      font-style: italic; color: var(--rose);
+      display: block; line-height: 1.2; margin: 4px 0;
+    }
+    .hero-divider {
+      width: 72px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-dim), transparent);
+      margin: 0 auto 24px;
+    }
+    .hero-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 3vw, 1.45rem); font-style: italic;
+      color: var(--cream-dim); margin-bottom: 10px;
+    }
+    .hero-location {
+      font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--rose);
+    }
+
+    /* ── Couple ── */
+    #couple {
+      padding: 80px 16px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .section-label {
+      font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--rose); margin-bottom: 52px; text-align: center;
+    }
+    .couple-row {
+      display: flex; align-items: flex-start; justify-content: center;
+      gap: clamp(12px, 5vw, 56px);
+      width: 100%; max-width: 600px; flex-wrap: nowrap;
+    }
+    .person {
+      flex: 1 1 0; min-width: 0;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .amp-center {
+      flex: 0 0 auto;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 8vw, 4rem); font-style: italic;
+      color: var(--rose); opacity: 0.75;
+      margin-top: clamp(56px, 14vw, 88px); line-height: 1;
+    }
+    .photo-frame {
+      width: clamp(96px, 26vw, 152px); aspect-ratio: 3/4;
+      border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+      overflow: hidden;
+      border: 2px solid rgba(255,200,50,0.18);
+      background: var(--night-2); margin-bottom: 16px;
+      box-shadow: 0 0 40px rgba(255,180,20,0.05), 0 16px 40px rgba(0,0,0,0.5);
+    }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.1) contrast(1.05); }
+    .photo-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: clamp(2.4rem, 8vw, 4rem);
+      background: linear-gradient(180deg, rgba(255,200,50,0.04) 0%, rgba(100,50,160,0.06) 100%);
+    }
+    .person-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.15rem, 4.5vw, 1.7rem); font-weight: 400;
+      color: var(--cream); margin-bottom: 3px;
+    }
+    .person-role {
+      font-size: 0.62rem; letter-spacing: 0.24em; text-transform: uppercase;
+      color: var(--rose); margin-bottom: 12px;
+    }
+    .person-lineage {
+      font-size: clamp(0.6rem, 1.8vw, 0.7rem); color: var(--cream-dim); line-height: 1.75;
+    }
+    .person-lineage .tag {
+      color: var(--rose); font-size: 0.58em; letter-spacing: 0.12em;
+      text-transform: uppercase; display: block;
+    }
+
+    /* ── Venue ── */
+    #venue { padding: 80px 24px; display: flex; flex-direction: column; align-items: center; }
+    .venue-card {
+      width: 100%; max-width: 520px;
+      background: var(--card-bg);
+      border: 1px solid rgba(255,200,50,0.12);
+      border-radius: 18px; padding: 50px 40px; text-align: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 60px rgba(255,180,20,0.05), 0 0 120px rgba(100,50,180,0.04);
+    }
+    .venue-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 5vw, 2.4rem); font-weight: 400;
+      color: var(--cream); margin-bottom: 20px;
+    }
+    .venue-divider {
+      width: 44px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-dim), transparent);
+      margin: 18px auto;
+    }
+    .venue-detail { font-size: 0.76rem; color: var(--cream-dim); margin-bottom: 6px; line-height: 1.8; }
+    .venue-detail strong {
+      color: var(--rose); font-weight: 400; font-size: 0.58em;
+      letter-spacing: 0.22em; text-transform: uppercase; display: block; margin-bottom: 1px;
+    }
+    .venue-address { font-size: 0.76rem; color: var(--cream-dim); line-height: 1.9; margin-bottom: 28px; }
+    .map-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); background: rgba(255,200,50,0.05);
+      border: 1px solid rgba(255,200,50,0.25); border-radius: 50px; padding: 12px 26px;
+      text-decoration: none; transition: background 0.3s, box-shadow 0.3s;
+    }
+    .map-btn:hover, .map-btn:focus-visible {
+      background: rgba(255,200,50,0.1);
+      box-shadow: 0 0 22px rgba(255,200,50,0.13); outline: none;
+    }
+    .map-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    /* ── Gallery ── */
+    #gallery {
+      padding: 80px 24px; display: flex; flex-direction: column;
+      align-items: center; overflow: hidden;
+    }
+    .gallery-scene {
+      width: 100%;
+      height: clamp(260px, 55vw, 400px);
+      perspective: 900px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: grab; user-select: none;
+    }
+    .gallery-scene:active { cursor: grabbing; }
+    .carousel-ring {
+      width: clamp(130px, 32vw, 190px);
+      height: clamp(180px, 44vw, 260px);
+      position: relative; transform-style: preserve-3d;
+    }
+    .carousel-item {
+      position: absolute; inset: 0; border-radius: 12px; overflow: hidden;
+      border: 1.5px solid rgba(255,200,50,0.18);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.65);
+      background: var(--night-2);
+    }
+    .carousel-item img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.1) contrast(1.05); }
+    .carousel-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: clamp(2rem, 7vw, 3.2rem);
+      background: linear-gradient(180deg, rgba(255,200,50,0.04) 0%, rgba(100,50,160,0.07) 100%);
+    }
+    .gallery-hint {
+      margin-top: 28px; font-size: 0.66rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--cream-dim); opacity: 0.5;
+    }
+
+    /* ── Note ── */
+    #note {
+      padding: 80px 24px; background: var(--night-3);
+      display: flex; flex-direction: column; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    #note::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(255,200,50,0.04) 0%, transparent 100%);
+      pointer-events: none;
+    }
+    .note-overlay {
+      position: absolute; inset: 0; z-index: 2;
+      background: var(--night-3);
+      pointer-events: none;
+      animation: note-reveal 5s ease-in-out infinite;
+    }
+    @keyframes note-reveal {
+      0%        { opacity: 0.97; }
+      38%, 62%  { opacity: 0.03; }
+      100%      { opacity: 0.97; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .note-overlay { animation: none; opacity: 0.03; }
+    }
+    .note-msg {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.25rem, 4.5vw, 2rem); font-style: italic; font-weight: 300;
+      color: var(--cream); text-align: center; line-height: 1.7; max-width: 480px;
+    }
+    .note-sig {
+      margin-top: 24px; font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; font-style: italic; color: var(--rose);
+    }
+
+    /* ── RSVP ── */
+    #rsvp { padding: 80px 24px; display: flex; flex-direction: column; align-items: center; background: rgba(14,8,20,0.55); }
+    .rsvp-lead {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 4.5vw, 1.9rem); font-style: italic;
+      color: var(--cream-dim); text-align: center; margin-bottom: 36px;
+      max-width: 380px; line-height: 1.55;
+    }
+    .rsvp-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .wa-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+      text-decoration: none; padding: 14px 28px; border-radius: 50px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .wa-btn:hover, .wa-btn:focus-visible { transform: translateY(-2px); outline: none; }
+    .wa-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .wa-bride {
+      background: rgba(196,130,154,0.1); border: 1px solid rgba(196,130,154,0.35); color: var(--rose);
+    }
+    .wa-bride:hover { box-shadow: 0 8px 28px rgba(196,130,154,0.18); }
+    .wa-groom {
+      background: rgba(255,200,50,0.06); border: 1px solid rgba(255,200,50,0.28); color: var(--gold);
+    }
+    .wa-groom:hover { box-shadow: 0 8px 28px rgba(255,200,50,0.1); }
+    .rsvp-footnote {
+      margin-top: 18px; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--cream-dim); opacity: 0.45;
+    }
+
+    /* ── Footer ── */
+    #footer {
+      padding: 60px 24px 44px; text-align: center;
+      border-top: 1px solid rgba(255,200,50,0.07);
+    }
+    .footer-hash {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 4vw, 1.7rem); font-style: italic;
+      color: var(--gold); opacity: 0.65; margin-bottom: 18px;
+    }
+    .footer-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(0.88rem, 2.5vw, 1.05rem); font-style: italic;
+      color: var(--cream-dim); line-height: 1.75;
+      max-width: 360px; margin: 0 auto 26px;
+    }
+    .footer-credit {
+      font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--cream-dim); opacity: 0.38;
+    }
+    .footer-credit a { color: var(--gold); opacity: 0.65; text-decoration: none; }
+    .footer-credit a:hover { opacity: 1; }
+
+    /* ── Bulb state transitions ── */
+    .bulb-g .go, .bulb-g .gi, .bulb-g .gl, .bulb-g .gc {
+      transition: opacity 0.5s ease;
+    }
+    .bulb-g.off .go { opacity: 0; }
+    .bulb-g.off .gi { opacity: 0; }
+    .bulb-g.off .gl { opacity: 0.2; }
+    .bulb-g.off .gc { opacity: 0; }
+    .bulb-g.on  .go { opacity: 0.55; }
+    .bulb-g.on  .gi { opacity: 0.9; }
+    .bulb-g.on  .gl { opacity: 1; }
+    .bulb-g.on  .gc { opacity: 1; }
+
+
+    @media (max-width: 380px) {
+      .venue-card, .intro-card { padding-left: 20px; padding-right: 20px; }
+    }
+  </style>
+</head>
+<body class="locked">
+
+<!-- ══════════════════════════════════════════
+     SHARED GRADIENT DEFS (defined ONCE — all bulbs share these IDs)
+══════════════════════════════════════════ -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <!-- Main string bulb glows -->
+    <radialGradient id="bg-o" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#ffc832" stop-opacity=".55"/>
+      <stop offset="38%"  stop-color="#ff9500" stop-opacity=".22"/>
+      <stop offset="100%" stop-color="#ff6000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bg-i" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#ffe070" stop-opacity=".95"/>
+      <stop offset="55%"  stop-color="#ffb200" stop-opacity=".48"/>
+      <stop offset="100%" stop-color="#ff7000" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Note-section breathing bulb glows -->
+    <radialGradient id="ng-o" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#ffc832" stop-opacity=".65"/>
+      <stop offset="38%"  stop-color="#ff9500" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#ff6000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ng-i" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#ffe090" stop-opacity="1"/>
+      <stop offset="55%"  stop-color="#ffb400" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#ff7000" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Intro arc bulb glows -->
+    <radialGradient id="ig-o" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#ffd060" stop-opacity=".7"/>
+      <stop offset="100%" stop-color="#ff8800" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ig-i" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#ffe080" stop-opacity=".95"/>
+      <stop offset="100%" stop-color="#ffaa00" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+<!-- ══════════════════════════════════════════
+     INTRO OVERLAY
+══════════════════════════════════════════ -->
+<div id="intro-overlay" role="dialog" aria-modal="true" aria-label="Wedding invitation intro">
+  <div class="intro-card">
+
+    <!-- Arc of intro bulbs across card top -->
+    <svg class="intro-arc" viewBox="0 0 400 56" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path d="M 10,44 Q 80,10 140,30 Q 200,50 260,30 Q 320,10 390,44"
+            stroke="#3d2654" stroke-width="1.4" fill="none"/>
+      <g transform="translate(10,44)">
+        <circle r="16" fill="url(#ig-o)"/><circle r="9" fill="url(#ig-i)"/>
+        <ellipse rx="4.5" ry="6" fill="rgba(255,215,80,.72)"/><ellipse rx="1.8" ry="2.4" fill="rgba(255,255,225,.97)"/>
+      </g>
+      <g transform="translate(116,16)">
+        <circle r="16" fill="url(#ig-o)"/><circle r="9" fill="url(#ig-i)"/>
+        <ellipse rx="4.5" ry="6" fill="rgba(255,215,80,.72)"/><ellipse rx="1.8" ry="2.4" fill="rgba(255,255,225,.97)"/>
+      </g>
+      <g transform="translate(200,44)">
+        <circle r="16" fill="url(#ig-o)"/><circle r="9" fill="url(#ig-i)"/>
+        <ellipse rx="4.5" ry="6" fill="rgba(255,215,80,.72)"/><ellipse rx="1.8" ry="2.4" fill="rgba(255,255,225,.97)"/>
+      </g>
+      <g transform="translate(284,16)">
+        <circle r="16" fill="url(#ig-o)"/><circle r="9" fill="url(#ig-i)"/>
+        <ellipse rx="4.5" ry="6" fill="rgba(255,215,80,.72)"/><ellipse rx="1.8" ry="2.4" fill="rgba(255,255,225,.97)"/>
+      </g>
+      <g transform="translate(390,44)">
+        <circle r="16" fill="url(#ig-o)"/><circle r="9" fill="url(#ig-i)"/>
+        <ellipse rx="4.5" ry="6" fill="rgba(255,215,80,.72)"/><ellipse rx="1.8" ry="2.4" fill="rgba(255,255,225,.97)"/>
+      </g>
+    </svg>
+
+    <p class="intro-sublabel">A wedding invitation</p>
+    <h1 class="intro-title"><em>Aarav</em> weds <em>Meera</em></h1>
+    <p class="intro-date">14 · February · 2026 &nbsp;·&nbsp; Jaipur</p>
+
+    <button class="open-btn" id="open-btn" aria-label="Open the wedding invitation and light it up">
+      <svg viewBox="0 0 12 12"><path d="M6 0l1.5 4.5H12L8.25 7.3l1.5 4.7L6 9.2 2.25 12l1.5-4.7L0 4.5h4.5z"/></svg>
+      Tap to light it up
+      <svg viewBox="0 0 12 12"><path d="M6 0l1.5 4.5H12L8.25 7.3l1.5 4.7L6 9.2 2.25 12l1.5-4.7L0 4.5h4.5z"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE WRAPPER
+══════════════════════════════════════════ -->
+<div id="page-wrapper">
+
+  <!-- Light-string SVG (populated by JS) -->
+  <svg id="light-string" aria-hidden="true"></svg>
+
+  <div id="content">
+
+    <!-- HERO ──────────────────────────────── -->
+    <section id="hero" class="section" aria-label="Hero">
+      <!-- Hero background (populated from data.json heroBg field) -->
+      <div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
+      <p class="hero-label">You are cordially invited to celebrate</p>
+      <h1 class="hero-names">
+        <em>Aarav</em>
+        <span class="hero-amp">&amp;</span>
+        <em>Meera</em>
+      </h1>
+      <div class="hero-divider"></div>
+      <p class="hero-date">Saturday, the Fourteenth of February, Twenty Twenty-Six</p>
+      <p class="hero-location">Rambagh Palace &nbsp;·&nbsp; Jaipur, Rajasthan</p>
+    </section>
+
+    <!-- COUPLE ─────────────────────────────── -->
+    <section id="couple" class="section" aria-label="The couple">
+      <p class="section-label">Meet the Couple</p>
+      <div class="couple-row">
+        <div class="person">
+          <div class="photo-frame">
+            <div class="photo-placeholder">🌸</div>
+            <!-- To add photo: replace the div above with: <img src="meera.jpg" alt="Meera"> -->
+          </div>
+          <p class="person-name">Meera</p>
+          <p class="person-role">The Bride</p>
+          <p class="person-lineage">
+            <span class="tag">D/o</span>
+            Ramesh &amp; Sunita Sharma<br>New Delhi
+          </p>
+        </div>
+
+        <div class="amp-center" aria-hidden="true">&amp;</div>
+
+        <div class="person">
+          <div class="photo-frame">
+            <div class="photo-placeholder">🌿</div>
+            <!-- To add photo: replace the div above with: <img src="aarav.jpg" alt="Aarav"> -->
+          </div>
+          <p class="person-name">Aarav</p>
+          <p class="person-role">The Groom</p>
+          <p class="person-lineage">
+            <span class="tag">S/o</span>
+            Vikram &amp; Priya Mehta<br>Jaipur
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VENUE ──────────────────────────────── -->
+    <section id="venue" class="section" aria-label="Venue">
+      <p class="section-label">Join Us Here</p>
+      <div class="venue-card">
+        <h2 class="venue-name">Rambagh Palace</h2>
+        <div class="venue-divider"></div>
+        <p class="venue-detail"><strong>Date</strong>Saturday, 14 February 2026</p>
+        <p class="venue-detail"><strong>Time</strong>7:00 PM onwards</p>
+        <div class="venue-divider"></div>
+        <p class="venue-address">
+          Bhawani Singh Road<br>
+          Jaipur, Rajasthan 302005<br>
+          India
+        </p>
+        <a
+          href="https://maps.google.com/?q=Rambagh+Palace+Jaipur"
+          target="_blank" rel="noopener noreferrer"
+          class="map-btn" aria-label="Open venue in Google Maps"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          Open in Maps
+        </a>
+      </div>
+    </section>
+
+    <!-- GALLERY ────────────────────────────── -->
+    <section id="gallery" class="section" aria-label="Photo gallery">
+      <p class="section-label">Our Story</p>
+      <div class="gallery-scene" id="gallery-scene" role="img" aria-label="Rotating photo gallery">
+        <div class="carousel-ring" id="carousel-ring">
+          <!-- Replace placeholders with <img src="..." alt="..."> inside each .carousel-item -->
+          <div class="carousel-item"><div class="carousel-placeholder">🌺</div></div>
+          <div class="carousel-item"><div class="carousel-placeholder">🌙</div></div>
+          <div class="carousel-item"><div class="carousel-placeholder">✨</div></div>
+          <div class="carousel-item"><div class="carousel-placeholder">🪷</div></div>
+          <div class="carousel-item"><div class="carousel-placeholder">🕯️</div></div>
+          <div class="carousel-item"><div class="carousel-placeholder">💫</div></div>
+        </div>
+      </div>
+      <p class="gallery-hint" aria-hidden="true">Drag to explore</p>
+    </section>
+
+    <!-- NOTE ───────────────────────────────── -->
+    <section id="note" class="section" aria-label="A note from us">
+
+      <!-- Dark overlay that breathes away to reveal the quote -->
+      <div class="note-overlay" aria-hidden="true"></div>
+
+      <p class="note-msg">
+        "The night we met, you lit up the room —<br>
+        not the lights, just you."
+      </p>
+      <p class="note-sig">— Aarav &amp; Meera</p>
+    </section>
+
+    <!-- RSVP ───────────────────────────────── -->
+    <section id="rsvp" class="section" aria-label="RSVP">
+      <p class="section-label">Let us know you're coming</p>
+      <p class="rsvp-lead">We would be honoured<br>to celebrate with you</p>
+
+      <div class="rsvp-row">
+        <!--
+          ⚠️  PLACEHOLDER NUMBERS — update before sharing!
+              Bride:  +91 99999 99901
+              Groom:  +91 99999 99902
+        -->
+        <a
+          href="https://wa.me/919999999901?text=Hi%20Meera!%20I'm%20so%20happy%20for%20you%20%F0%9F%8C%B8%20I%20will%20be%20attending%20your%20wedding%20on%2014th%20February.%20Congratulations!"
+          target="_blank" rel="noopener noreferrer"
+          class="wa-btn wa-bride"
+          aria-label="RSVP to Meera on WhatsApp"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          <span class="wa-label">RSVP to Meera</span>
+        </a>
+
+        <a
+          href="https://wa.me/919999999902?text=Hi%20Aarav!%20Congratulations%20%F0%9F%8E%89%20I%20will%20attend%20your%20wedding%20on%2014th%20February.%20Wishing%20you%20both%20so%20much%20joy!"
+          target="_blank" rel="noopener noreferrer"
+          class="wa-btn wa-groom"
+          aria-label="RSVP to Aarav on WhatsApp"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          <span class="wa-label">RSVP to Aarav</span>
+        </a>
+      </div>
+      <p class="rsvp-footnote">⚠ placeholder numbers — update before sharing</p>
+    </section>
+
+    <!-- FOOTER ─────────────────────────────── -->
+    <footer id="footer" class="section">
+      <p class="footer-hash">#AaravWedsMeera &nbsp;·&nbsp; #LitWithLove</p>
+      <p class="footer-quote">"Two lights, one flame. May it burn bright and warm for all the years to come."</p>
+      <p class="footer-credit">
+        Lighting &amp; sound by
+        <a href="#" aria-label="Mehta Lights and Sound (update this link)">Mehta Lights &amp; Sound</a>
+        &nbsp;·&nbsp; Est. 1992
+      </p>
+    </footer>
+
+  </div><!-- /content -->
+</div><!-- /page-wrapper -->
+
+<script>
+/* ════════════════════════════════════════════════════════
+   DATA — fetch data.json on page load, populate before tap
+════════════════════════════════════════════════════════ */
+const q  = s => document.querySelector(s);
+const qa = s => document.querySelectorAll(s);
+
+function waLink(phone, message) {
+  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+}
+
+function populateData(d) {
+  const { bride, groom, event, venue, note, rsvp, footer, gallery } = d;
+
+  /* document meta */
+  document.title = `${groom.name} weds ${bride.name}`;
+
+  /* ── Hero background ── */
+  const heroBgEl = q('#hero-bg');
+  if (d.heroBg) {
+    const img = document.createElement('img');
+    img.src = d.heroBg;
+    img.alt = '';
+    img.setAttribute('fetchpriority', 'high');
+    img.setAttribute('decoding', 'async');
+    heroBgEl.appendChild(img);
+    heroBgEl.style.display = 'block';
+  } else {
+    // No image: soft vignette glow so hero still feels distinct
+    heroBgEl.style.background =
+      'radial-gradient(ellipse 80% 60% at 50% 40%, rgba(80,40,120,0.18) 0%, transparent 70%)';
+  }
+
+  /* ── Intro card ── */
+  q('.intro-title').innerHTML = `<em>${groom.name}</em> weds <em>${bride.name}</em>`;
+  q('.intro-date').innerHTML  = `${event.dateShort} &nbsp;·&nbsp; ${event.location.split(',')[0]}`;
+
+  /* ── Hero ── */
+  q('.hero-names').innerHTML =
+    `<em>${groom.name}</em><span class="hero-amp">&amp;</span><em>${bride.name}</em>`;
+  q('.hero-date').textContent     = event.dateLong;
+  q('.hero-location').innerHTML   = `${venue.name} &nbsp;·&nbsp; ${event.location}`;
+
+  /* ── Couple ── */
+  const persons = qa('.person');
+  // First person = bride, second = groom (order matches HTML)
+  [[persons[0], bride], [persons[1], groom]].forEach(([el, p]) => {
+    const frame = el.querySelector('.photo-frame');
+    if (p.photo) {
+      frame.innerHTML = `<img src="${p.photo}" alt="${p.photoAlt}">`;
+    } else {
+      frame.innerHTML = `<div class="photo-placeholder">${p.placeholder}</div>`;
+    }
+    el.querySelector('.person-name').textContent    = p.name;
+    el.querySelector('.person-role').textContent    = p.role;
+    el.querySelector('.person-lineage').innerHTML   =
+      `<span class="tag">${p.relation}</span>${p.parents}<br>${p.city}`;
+  });
+
+  /* ── Venue ── */
+  q('.venue-name').textContent = venue.name;
+  const details = qa('.venue-detail');
+  details[0].innerHTML = `<strong>Date</strong>${event.dateCard}`;
+  details[1].innerHTML = `<strong>Time</strong>${event.time}`;
+  q('.venue-address').innerHTML = venue.address.join('<br>');
+  q('.map-btn').href = venue.mapsUrl;
+
+  /* ── Gallery ── */
+  const ring = q('#carousel-ring');
+  ring.innerHTML = '';
+  gallery.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'carousel-item';
+    div.innerHTML = item.src
+      ? `<img src="${item.src}" alt="${item.alt}">`
+      : `<div class="carousel-placeholder">${item.emoji}</div>`;
+    ring.appendChild(div);
+  });
+
+  /* ── Note ── */
+  q('.note-msg').innerHTML = `&ldquo;${note.lines.join('<br>')}&rdquo;`;
+  q('.note-sig').textContent = `\u2014 ${groom.name} & ${bride.name}`;
+
+  /* ── RSVP ── */
+  const waBride = q('.wa-bride');
+  waBride.href = waLink(rsvp.bride.phone, rsvp.bride.message);
+  waBride.setAttribute('aria-label', `RSVP to ${bride.name} on WhatsApp`);
+  waBride.querySelector('.wa-label').textContent = `RSVP to ${bride.name}`;
+
+  const waGroom = q('.wa-groom');
+  waGroom.href = waLink(rsvp.groom.phone, rsvp.groom.message);
+  waGroom.setAttribute('aria-label', `RSVP to ${groom.name} on WhatsApp`);
+  waGroom.querySelector('.wa-label').textContent = `RSVP to ${groom.name}`;
+
+  /* ── Footer ── */
+  q('.footer-hash').innerHTML  = footer.hashtags.join(' &nbsp;·&nbsp; ');
+  q('.footer-quote').textContent = `\u201c${footer.quote}\u201d`;
+  q('.footer-credit').innerHTML  =
+    `Lighting &amp; sound by <a href="${footer.businessUrl}">${footer.businessName}</a>` +
+    ` &nbsp;·&nbsp; Est. ${footer.businessEst}`;
+}
+
+// Kick off fetch immediately so data is ready before the user taps
+let _dataReady = false;
+fetch('./data.json')
+  .then(r => r.json())
+  .then(d => { populateData(d); _dataReady = true; })
+  .catch(() => { _dataReady = true; }); // graceful no-op if missing
+
+/* ════════════════════════════════════════════════════════
+   INTRO
+════════════════════════════════════════════════════════ */
+const overlay = document.getElementById('intro-overlay');
+const openBtn = document.getElementById('open-btn');
+
+function openSite() {
+  overlay.classList.add('away');
+  document.body.classList.remove('locked');
+  // Small delay lets body unlock before measuring scroll height
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      buildLightString();
+      initCarousel();
+      initScrollLighting();
+    });
+  });
+}
+openBtn.addEventListener('click', openSite);
+openBtn.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSite(); }
+});
+
+/* ════════════════════════════════════════════════════════
+   LIGHT STRING — one continuous SVG wire, Catmull-Rom spline
+════════════════════════════════════════════════════════ */
+function buildLightString() {
+  const svg = document.getElementById('light-string');
+  // Clear previous draw so rebuilds on resize are clean
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+  const wrapper = document.getElementById('page-wrapper');
+  const W = wrapper.offsetWidth;
+  const H = wrapper.scrollHeight;
+  const M = Math.min(44, W * 0.1); // edge margin scales with viewport
+
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.style.width  = W + 'px';
+  svg.style.height = H + 'px';
+
+  // ── Anchor points for swags ──
+  // Start from (0,0) — top-left corner — then sweep wide across the page
+  const numSwags = 9;
+  const swagH = H / numSwags;
+  const anchors = [[0, 0]]; // corner anchor
+  for (let i = 0; i < numSwags; i++) {
+    const y = swagH * (i + 0.55);
+    // Alternate right / left, sweeping close to edges
+    const x = (i % 2 === 0) ? W - M : M;
+    anchors.push([x, y]);
+  }
+  anchors.push([M, H - 24]);
+
+  // ── Draw wire ──
+  const pathStr = catmullRomPath(anchors);
+  const wire = makeSvgEl('path');
+  wire.setAttribute('d', pathStr);
+  wire.setAttribute('stroke', '#3d2654');
+  wire.setAttribute('stroke-width', '1.6');
+  wire.setAttribute('fill', 'none');
+  svg.appendChild(wire);
+
+  // ── Measure path length for bulb placement ──
+  const measurer = makeSvgEl('path');
+  measurer.setAttribute('d', pathStr);
+  measurer.setAttribute('fill', 'none');
+  // Must be in DOM to call getTotalLength
+  svg.appendChild(measurer);
+  const totalLen = measurer.getTotalLength();
+
+  const NUM_BULBS = 55;
+  const bulbGroups = [];
+
+  for (let i = 0; i < NUM_BULBS; i++) {
+    // Offset so the very first bulb isn't jammed in the 0,0 corner
+    const t = (i + 0.6) / NUM_BULBS;
+    const pt = measurer.getPointAtLength(t * totalLen);
+
+    const g = makeSvgEl('g');
+    g.classList.add('bulb-g', 'off');
+    g.setAttribute('transform', `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);
+    g.dataset.docY = pt.y.toFixed(1);
+
+    const go = makeSvgEl('circle'); go.setAttribute('r','22'); go.setAttribute('fill','url(#bg-o)'); go.classList.add('go');
+    const gi = makeSvgEl('circle'); gi.setAttribute('r','11'); gi.setAttribute('fill','url(#bg-i)'); gi.classList.add('gi');
+    const gl = makeSvgEl('ellipse'); gl.setAttribute('rx','5'); gl.setAttribute('ry','6.5'); gl.setAttribute('fill','rgba(255,208,65,.72)'); gl.classList.add('gl');
+    const gc = makeSvgEl('ellipse'); gc.setAttribute('rx','2'); gc.setAttribute('ry','2.6'); gc.setAttribute('fill','rgba(255,255,228,.98)'); gc.classList.add('gc');
+
+    g.append(go, gi, gl, gc);
+    svg.appendChild(g);
+    bulbGroups.push(g);
+  }
+
+  svg.removeChild(measurer);
+  window._bulbs = bulbGroups;
+}
+
+function catmullRomPath(pts) {
+  let d = `M ${f(pts[0][0])},${f(pts[0][1])}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[Math.min(pts.length - 1, i + 2)];
+    const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
+    const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
+    const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += ` C ${f(cp1x)},${f(cp1y)} ${f(cp2x)},${f(cp2y)} ${f(p2[0])},${f(p2[1])}`;
+  }
+  return d;
+}
+
+function makeSvgEl(tag) {
+  return document.createElementNS('http://www.w3.org/2000/svg', tag);
+}
+function f(n) { return n.toFixed(2); }
+
+/* ════════════════════════════════════════════════════════
+   SCROLL LIGHTING
+   - Viewport trigger line ramps from 0% → 40% as user scrolls
+   - Nothing lit on load; force-on at page bottom
+════════════════════════════════════════════════════════ */
+function initScrollLighting() {
+  let ticking = false;
+
+  function tick() {
+    const scrollY = window.scrollY;
+    const vh = window.innerHeight;
+    const docH = document.documentElement.scrollHeight;
+    const atBottom = scrollY + vh >= docH - 4;
+
+    // progress 0→1 as user scrolls first viewport
+    const progress = Math.min(scrollY / vh, 1);
+    const frac = 0.04 + progress * 0.36; // 4% → 40% of viewport
+    const triggerY = scrollY + vh * frac;
+
+    const bulbs = window._bulbs;
+    if (!bulbs) return;
+
+    bulbs.forEach(g => {
+      const y = parseFloat(g.dataset.docY);
+      const lit = atBottom || y <= triggerY;
+      if (lit && g.classList.contains('off')) {
+        g.classList.replace('off', 'on');
+      } else if (!lit && g.classList.contains('on')) {
+        g.classList.replace('on', 'off');
+      }
+    });
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(tick); ticking = true; }
+  }, { passive: true });
+
+  // On resize: rebuild the string geometry then re-check lighting
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      buildLightString();          // redraws wire + bulbs for new viewport
+      requestAnimationFrame(tick); // re-evaluate which bulbs should be on
+    }, 120);
+  }, { passive: true });
+}
+
+/* ════════════════════════════════════════════════════════
+   3-D CAROUSEL
+════════════════════════════════════════════════════════ */
+function initCarousel() {
+  const scene = document.getElementById('gallery-scene');
+  const ring  = document.getElementById('carousel-ring');
+  const items = Array.from(ring.querySelectorAll('.carousel-item'));
+  const N = items.length; // 6
+  const degStep = 360 / N;
+
+  const itemW = ring.offsetWidth;
+  // Radius: distance from ring centre to item face
+  // r = (w/2) / tan(π/N)
+  // Base radius (cards just touching) + gap so cards have breathing room
+  const gap = Math.round(itemW * 0.22);
+  const radius = Math.round((itemW / 2) / Math.tan(Math.PI / N)) + gap;
+
+  items.forEach((el, i) => {
+    el.style.transform = `rotateY(${degStep * i}deg) translateZ(${radius}px)`;
+  });
+
+  let angle = 0;
+  const AUTO = 0.16; // deg per frame
+  let dragging = false, lastX = 0;
+
+  (function loop() {
+    if (!dragging) angle -= AUTO;
+    ring.style.transform = `rotateY(${angle}deg)`;
+    requestAnimationFrame(loop);
+  })();
+
+  // Mouse
+  scene.addEventListener('mousedown', e => { dragging = true; lastX = e.clientX; e.preventDefault(); });
+  window.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    angle += (e.clientX - lastX) * 0.38;
+    lastX = e.clientX;
+  });
+  window.addEventListener('mouseup', () => { dragging = false; });
+
+  // Touch
+  scene.addEventListener('touchstart', e => { dragging = true; lastX = e.touches[0].clientX; }, { passive: true });
+  scene.addEventListener('touchmove', e => {
+    if (!dragging) return;
+    angle += (e.touches[0].clientX - lastX) * 0.38;
+    lastX = e.touches[0].clientX;
+    e.preventDefault();
+  }, { passive: false });
+  scene.addEventListener('touchend', () => { dragging = false; });
+}
+
+/* ════════════════════════════════════════════════════════
+   PREFERS-REDUCED-MOTION: keep note bulbs lit but no animation
+════════════════════════════════════════════════════════ */
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.nb').forEach(nb => {
+    nb.classList.remove('breathe');
+    nb.querySelector('.go').style.opacity = '0.6';
+    nb.querySelector('.gi').style.opacity = '0.9';
+    nb.querySelector('.gl').style.opacity = '1';
+    nb.querySelector('.gc').style.opacity = '1';
+  });
+}
+</script>
+</body>
+</html>

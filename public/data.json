@@ -1,0 +1,84 @@
+{
+  "heroBg": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=80",
+  "bride": {
+    "name": "Meera",
+    "role": "The Bride",
+    "relation": "D/o",
+    "parents": "Ramesh & Sunita Sharma",
+    "city": "New Delhi",
+    "photo": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=600&q=80",
+    "photoAlt": "Meera, the bride",
+    "placeholder": "🌸"
+  },
+  "groom": {
+    "name": "Aarav",
+    "role": "The Groom",
+    "relation": "S/o",
+    "parents": "Vikram & Priya Mehta",
+    "city": "Jaipur",
+    "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
+    "photoAlt": "Aarav, the groom",
+    "placeholder": "🌿"
+  },
+  "event": {
+    "dateShort": "14 · February · 2026",
+    "dateLong": "Saturday, the Fourteenth of February, Twenty Twenty-Six",
+    "dateCard": "Saturday, 14 February 2026",
+    "time": "7:00 PM onwards",
+    "location": "Jaipur, Rajasthan"
+  },
+  "venue": {
+    "name": "Rambagh Palace",
+    "address": ["Bhawani Singh Road", "Jaipur, Rajasthan 302005", "India"],
+    "mapsUrl": "https://maps.google.com/?q=Rambagh+Palace+Jaipur"
+  },
+  "note": {
+    "lines": [
+      "The night we met, you lit up the room —",
+      "not the lights, just you."
+    ]
+  },
+  "rsvp": {
+    "bride": {
+      "phone": "919999999901",
+      "message": "Hi Meera! I'm so happy for you 🌸 I will be attending your wedding on 14th February. Congratulations!"
+    },
+    "groom": {
+      "phone": "919999999902",
+      "message": "Hi Aarav! Congratulations 🎉 I will attend your wedding on 14th February. Wishing you both so much joy!"
+    }
+  },
+  "footer": {
+    "hashtags": ["#AaravWedsMeera", "#LitWithLove"],
+    "quote": "Two lights, one flame. May it burn bright and warm for all the years to come.",
+    "businessName": "Mehta Lights & Sound",
+    "businessUrl": "#",
+    "businessEst": "1992"
+  },
+  "gallery": [
+    {
+      "src": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=80",
+      "emoji": "🌺", "alt": "Wedding ceremony"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80",
+      "emoji": "🌙", "alt": "Wedding couple"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1529636444744-adffc9135a5e?auto=format&fit=crop&w=800&q=80",
+      "emoji": "✨", "alt": "Wedding decoration"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80",
+      "emoji": "🪷", "alt": "Romantic evening"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1490750967868-88df5691cc4a?auto=format&fit=crop&w=800&q=80",
+      "emoji": "🕯️", "alt": "Wedding flowers"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=800&q=80",
+      "emoji": "💫", "alt": "Wedding rings"
+    }
+  ]
+}

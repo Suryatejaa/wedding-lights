@@ -197,28 +197,31 @@
       color: var(--rose); margin-bottom: 52px; text-align: center;
     }
     .couple-row {
-      display: flex; align-items: flex-start; justify-content: center;
-      gap: clamp(12px, 5vw, 56px);
-      width: 100%; max-width: 600px; flex-wrap: nowrap;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 48px;
+      width: 100%; max-width: 380px;
     }
     .person {
-      flex: 1 1 0; min-width: 0;
       display: flex; flex-direction: column; align-items: center; text-align: center;
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid rgba(255,200,50,0.12);
+      border-radius: 18px;
+      padding: 28px 12px;
+      backdrop-filter: blur(10px);
+      opacity: 0.88;
+      box-shadow: 0 0 60px rgba(255,180,20,0.05), 0 0 120px rgba(100,50,180,0.04);
     }
     .amp-center {
-      flex: 0 0 auto;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2rem, 8vw, 4rem); font-style: italic;
-      color: var(--rose); opacity: 0.75;
-      margin-top: clamp(56px, 14vw, 88px); line-height: 1;
+      display: none;
     }
     .photo-frame {
-      width: clamp(96px, 26vw, 152px); aspect-ratio: 3/4;
-      border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+      width: clamp(120px, 28vw, 160px); aspect-ratio: 1;
+      border-radius: 50%;
       overflow: hidden;
-      border: 2px solid rgba(255,200,50,0.18);
-      background: var(--night-2); margin-bottom: 16px;
-      box-shadow: 0 0 40px rgba(255,180,20,0.05), 0 16px 40px rgba(0,0,0,0.5);
+      border: 3px solid rgba(255,200,50,0.22);
+      background: var(--night-2); margin-bottom: 24px;
+      box-shadow: 0 0 50px rgba(255,180,20,0.1), 0 16px 40px rgba(0,0,0,0.6);
     }
     .photo-frame img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.1) contrast(1.05); }
     .photo-placeholder {
@@ -229,34 +232,35 @@
     }
     .person-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.15rem, 4.5vw, 1.7rem); font-weight: 400;
-      color: var(--cream); margin-bottom: 3px;
+      font-size: clamp(1.3rem, 5vw, 1.9rem); font-weight: 400;
+      color: var(--cream); margin-bottom: 6px;
     }
     .person-role {
-      font-size: 0.62rem; letter-spacing: 0.24em; text-transform: uppercase;
-      color: var(--rose); margin-bottom: 12px;
+      font-size: 0.62rem; letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px; font-weight: 500;
     }
     .person-lineage {
-      font-size: clamp(0.6rem, 1.8vw, 0.7rem); color: var(--cream-dim); line-height: 1.75;
+      font-size: clamp(0.68rem, 2vw, 0.76rem); color: var(--cream-dim); line-height: 1.8;
     }
     .person-lineage .tag {
-      color: var(--rose); font-size: 0.58em; letter-spacing: 0.12em;
-      text-transform: uppercase; display: block;
+      color: var(--cream-dim); font-size: 0.85em; letter-spacing: 0.08em;
+      text-transform: capitalize; display: block; margin-bottom: 2px;
     }
 
     /* ── Venue ── */
-    #venue { padding: 80px 24px; display: flex; flex-direction: column; align-items: center; }
+    #venue { padding: 60px 20px; display: flex; flex-direction: column; align-items: center; }
     .venue-card {
       width: 100%; max-width: 520px;
       background: var(--card-bg);
       border: 1px solid rgba(255,200,50,0.12);
       border-radius: 18px; padding: 50px 40px; text-align: center;
       backdrop-filter: blur(10px);
+      opacity: 0.82;
       box-shadow: 0 0 60px rgba(255,180,20,0.05), 0 0 120px rgba(100,50,180,0.04);
     }
     .venue-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.6rem, 5vw, 2.4rem); font-weight: 400;
+      font-size: clamp(1.9rem, 6vw, 2.8rem); font-weight: 400;
       color: var(--cream); margin-bottom: 20px;
     }
     .venue-divider {
@@ -264,12 +268,12 @@
       background: linear-gradient(to right, transparent, var(--gold-dim), transparent);
       margin: 18px auto;
     }
-    .venue-detail { font-size: 0.76rem; color: var(--cream-dim); margin-bottom: 6px; line-height: 1.8; }
+    .venue-detail { font-size: 0.86rem; color: var(--cream-dim); margin-bottom: 6px; line-height: 1.8; }
     .venue-detail strong {
-      color: var(--rose); font-weight: 400; font-size: 0.58em;
+      color: var(--rose); font-weight: 400; font-size: 0.68em;
       letter-spacing: 0.22em; text-transform: uppercase; display: block; margin-bottom: 1px;
     }
-    .venue-address { font-size: 0.76rem; color: var(--cream-dim); line-height: 1.9; margin-bottom: 28px; }
+    .venue-address { font-size: 0.86rem; color: var(--cream-dim); line-height: 1.9; margin-bottom: 28px; }
     .map-btn {
       display: inline-flex; align-items: center; gap: 8px;
       font-family: 'Inter', sans-serif;
@@ -424,13 +428,14 @@
 
 
     /* ── Countdown ── */
-    #countdown { padding: 80px 24px; display: flex; flex-direction: column; align-items: center; }
+    #countdown { padding: 60px 20px; display: flex; flex-direction: column; align-items: center; }
     .countdown-container {
       width: 100%; max-width: 520px;
       background: var(--card-bg);
       border: 1px solid rgba(255,200,50,0.12);
       border-radius: 18px; padding: 50px 40px; text-align: center;
       backdrop-filter: blur(10px);
+      opacity: 0.88;
       box-shadow: 0 0 60px rgba(255,180,20,0.05), 0 0 120px rgba(100,50,180,0.04);
     }
     .countdown-title {
@@ -541,7 +546,7 @@
     </svg>
 
     <p class="intro-sublabel">A wedding invitation</p>
-    <h1 class="intro-title"><em id="intro-groom-name">Aarav</em> weds <em id="intro-bride-name">Meera</em></h1>
+    <h1 class="intro-title"><em id="intro-groom-name">Aarav</em> <br>weds<br> <em id="intro-bride-name">Meera</em></h1>
     <p class="intro-date" id="intro-date">14 · February · 2026 &nbsp;·&nbsp; Jaipur</p>
 
     <button class="open-btn" id="open-btn" aria-label="Open the wedding invitation and light it up">
@@ -584,28 +589,24 @@
         <div class="person">
           <div class="photo-frame">
             <div class="photo-placeholder">🌸</div>
-            <!-- To add photo: replace the div above with: <img src="meera.jpg" alt="Meera"> -->
           </div>
-          <p class="person-name">Meera</p>
           <p class="person-role">The Bride</p>
+          <p class="person-name">Meera</p>
           <p class="person-lineage">
-            <span class="tag">D/o</span>
-            Ramesh &amp; Sunita Sharma<br>New Delhi
+            <span class="tag">Daughter of</span>
+            Ramesh &amp; Sunita Sharma
           </p>
         </div>
-
-        <div class="amp-center" aria-hidden="true">&amp;</div>
 
         <div class="person">
           <div class="photo-frame">
             <div class="photo-placeholder">🌿</div>
-            <!-- To add photo: replace the div above with: <img src="aarav.jpg" alt="Aarav"> -->
           </div>
-          <p class="person-name">Aarav</p>
           <p class="person-role">The Groom</p>
+          <p class="person-name">Aarav</p>
           <p class="person-lineage">
-            <span class="tag">S/o</span>
-            Vikram &amp; Priya Mehta<br>Jaipur
+            <span class="tag">Son of</span>
+            Vikram &amp; Priya Mehta
           </p>
         </div>
       </div>
@@ -999,7 +1000,7 @@ function initScrollLighting() {
 
     // progress 0→1 as user scrolls first viewport
     const progress = Math.min(scrollY / vh, 1);
-    const frac = 0.08 + progress * 0.66; // 4% → 40% of viewport
+    const frac = 0.08 + progress * 0.46; // 4% → 40% of viewport
     const triggerY = scrollY + vh * frac;
 
     const bulbs = window._bulbs;

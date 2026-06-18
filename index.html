@@ -423,8 +423,47 @@
     .bulb-g.on  .gc { opacity: 1; }
 
 
+    /* ── Countdown ── */
+    #countdown { padding: 80px 24px; display: flex; flex-direction: column; align-items: center; }
+    .countdown-container {
+      width: 100%; max-width: 520px;
+      background: var(--card-bg);
+      border: 1px solid rgba(255,200,50,0.12);
+      border-radius: 18px; padding: 50px 40px; text-align: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 60px rgba(255,180,20,0.05), 0 0 120px rgba(100,50,180,0.04);
+    }
+    .countdown-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 5vw, 2.2rem); font-weight: 400;
+      color: var(--cream); margin-bottom: 28px;
+    }
+    .countdown-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: clamp(12px, 3vw, 20px); margin-bottom: 28px;
+    }
+    .countdown-unit {
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .countdown-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 10vw, 3.2rem); font-weight: 300;
+      color: var(--gold); line-height: 1; margin-bottom: 8px;
+      text-shadow: 0 0 20px rgba(255,200,50,0.3);
+    }
+    .countdown-label {
+      font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--rose);
+    }
+    .countdown-divider {
+      width: 44px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-dim), transparent);
+      margin: 0 auto;
+    }
+
     @media (max-width: 380px) {
       .venue-card, .intro-card { padding-left: 20px; padding-right: 20px; }
+      .countdown-container { padding-left: 20px; padding-right: 20px; }
     }
   </style>
 </head>
@@ -502,8 +541,8 @@
     </svg>
 
     <p class="intro-sublabel">A wedding invitation</p>
-    <h1 class="intro-title"><em>Aarav</em> weds <em>Meera</em></h1>
-    <p class="intro-date">14 · February · 2026 &nbsp;·&nbsp; Jaipur</p>
+    <h1 class="intro-title"><em id="intro-groom-name">Aarav</em> weds <em id="intro-bride-name">Meera</em></h1>
+    <p class="intro-date" id="intro-date">14 · February · 2026 &nbsp;·&nbsp; Jaipur</p>
 
     <button class="open-btn" id="open-btn" aria-label="Open the wedding invitation and light it up">
       <svg viewBox="0 0 12 12"><path d="M6 0l1.5 4.5H12L8.25 7.3l1.5 4.7L6 9.2 2.25 12l1.5-4.7L0 4.5h4.5z"/></svg>
@@ -529,13 +568,13 @@
       <div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
       <p class="hero-label">You are cordially invited to celebrate</p>
       <h1 class="hero-names">
-        <em>Aarav</em>
+        <em id="hero-groom-name">Aarav</em>
         <span class="hero-amp">&amp;</span>
-        <em>Meera</em>
+        <em id="hero-bride-name">Meera</em>
       </h1>
       <div class="hero-divider"></div>
-      <p class="hero-date">Saturday, the Fourteenth of February, Twenty Twenty-Six</p>
-      <p class="hero-location">Rambagh Palace &nbsp;·&nbsp; Jaipur, Rajasthan</p>
+      <p class="hero-date" id="hero-date">Saturday, the Fourteenth of February, Twenty Twenty-Six</p>
+      <p class="hero-location" id="hero-location">Rambagh Palace &nbsp;·&nbsp; Jaipur, Rajasthan</p>
     </section>
 
     <!-- COUPLE ─────────────────────────────── -->
@@ -600,6 +639,36 @@
       </div>
     </section>
 
+    <!-- COUNTDOWN ────────────────────────────── -->
+    <section id="countdown" class="section" aria-label="Wedding countdown">
+      <p class="section-label">The Big Day Awaits</p>
+      <div class="countdown-container">
+        <h2 class="countdown-title">Time Until <em>the</em> Night</h2>
+        <div class="countdown-grid">
+          <div class="countdown-unit">
+            <div class="countdown-value" id="days">0</div>
+            <div class="countdown-label">Days</div>
+          </div>
+          <div class="countdown-unit">
+            <div class="countdown-value" id="hours">0</div>
+            <div class="countdown-label">Hours</div>
+          </div>
+          <div class="countdown-unit">
+            <div class="countdown-value" id="minutes">0</div>
+            <div class="countdown-label">Minutes</div>
+          </div>
+          <div class="countdown-unit">
+            <div class="countdown-value" id="seconds">0</div>
+            <div class="countdown-label">Seconds</div>
+          </div>
+        </div>
+        <div class="venue-divider"></div>
+        <p class="section-intro" style="margin-top: 28px; margin-bottom: 0;">
+          <em>Let's</em> count the moments until we celebrate together.
+        </p>
+      </div>
+    </section>
+
     <!-- GALLERY ────────────────────────────── -->
     <section id="gallery" class="section" aria-label="Photo gallery">
       <p class="section-label">Our Story</p>
@@ -650,7 +719,7 @@
           <svg viewBox="0 0 24 24" fill="currentColor">
             <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
           </svg>
-          <span class="wa-label">RSVP to Meera</span>
+          <span class="wa-label">Confirm to Meera</span>
         </a>
 
         <a
@@ -662,7 +731,7 @@
           <svg viewBox="0 0 24 24" fill="currentColor">
             <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
           </svg>
-          <span class="wa-label">RSVP to Aarav</span>
+          <span class="wa-label">Confirm to Aarav</span>
         </a>
       </div>
       <p class="rsvp-footnote">⚠ placeholder numbers — update before sharing</p>
@@ -716,14 +785,15 @@ function populateData(d) {
   }
 
   /* ── Intro card ── */
-  q('.intro-title').innerHTML = `<em>${groom.name}</em> weds <em>${bride.name}</em>`;
-  q('.intro-date').innerHTML  = `${event.dateShort} &nbsp;·&nbsp; ${event.location.split(',')[0]}`;
+  document.getElementById('intro-groom-name').textContent = groom.name;
+  document.getElementById('intro-bride-name').textContent = bride.name;
+  document.getElementById('intro-date').innerHTML = `${event.dateShort} &nbsp;·&nbsp; ${event.location.split(',')[0]}`;
 
   /* ── Hero ── */
-  q('.hero-names').innerHTML =
-    `<em>${groom.name}</em><span class="hero-amp">&amp;</span><em>${bride.name}</em>`;
-  q('.hero-date').textContent     = event.dateLong;
-  q('.hero-location').innerHTML   = `${venue.name} &nbsp;·&nbsp; ${event.location}`;
+  document.getElementById('hero-groom-name').textContent = groom.name;
+  document.getElementById('hero-bride-name').textContent = bride.name;
+  document.getElementById('hero-date').textContent = event.dateLong;
+  document.getElementById('hero-location').innerHTML = `${venue.name} &nbsp;·&nbsp; ${event.location}`;
 
   /* ── Couple ── */
   const persons = qa('.person');
@@ -768,13 +838,13 @@ function populateData(d) {
   /* ── RSVP ── */
   const waBride = q('.wa-bride');
   waBride.href = waLink(rsvp.bride.phone, rsvp.bride.message);
-  waBride.setAttribute('aria-label', `RSVP to ${bride.name} on WhatsApp`);
-  waBride.querySelector('.wa-label').textContent = `RSVP to ${bride.name}`;
+  waBride.setAttribute('aria-label', `Confirm to ${bride.name} on WhatsApp`);
+  waBride.querySelector('.wa-label').textContent = `Confirm to ${bride.name}`;
 
   const waGroom = q('.wa-groom');
   waGroom.href = waLink(rsvp.groom.phone, rsvp.groom.message);
-  waGroom.setAttribute('aria-label', `RSVP to ${groom.name} on WhatsApp`);
-  waGroom.querySelector('.wa-label').textContent = `RSVP to ${groom.name}`;
+  waGroom.setAttribute('aria-label', `Confirm to ${groom.name} on WhatsApp`);
+  waGroom.querySelector('.wa-label').textContent = `Confirm to ${groom.name}`;
 
   /* ── Footer ── */
   q('.footer-hash').innerHTML  = footer.hashtags.join(' &nbsp;·&nbsp; ');
@@ -782,6 +852,10 @@ function populateData(d) {
   q('.footer-credit').innerHTML  =
     `Lighting &amp; sound by <a href="${footer.businessUrl}">${footer.businessName}</a>` +
     ` &nbsp;·&nbsp; Est. ${footer.businessEst}`;
+
+  /* ── Countdown ── */
+  weddingDateTime = event.isoDateTime;
+  updateCountdown();
 }
 
 // Kick off fetch immediately so data is ready before the user taps
@@ -925,7 +999,7 @@ function initScrollLighting() {
 
     // progress 0→1 as user scrolls first viewport
     const progress = Math.min(scrollY / vh, 1);
-    const frac = 0.04 + progress * 0.36; // 4% → 40% of viewport
+    const frac = 0.08 + progress * 0.66; // 4% → 40% of viewport
     const triggerY = scrollY + vh * frac;
 
     const bulbs = window._bulbs;
@@ -972,7 +1046,7 @@ function initCarousel() {
   // Radius: distance from ring centre to item face
   // r = (w/2) / tan(π/N)
   // Base radius (cards just touching) + gap so cards have breathing room
-  const gap = Math.round(itemW * 0.22);
+  const gap = Math.round(itemW * 0.38);
   const radius = Math.round((itemW / 2) / Math.tan(Math.PI / N)) + gap;
 
   items.forEach((el, i) => {
@@ -1021,6 +1095,48 @@ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     nb.querySelector('.gc').style.opacity = '1';
   });
 }
+
+/* ════════════════════════════════════════════════════════
+   COUNTDOWN TIMER
+════════════════════════════════════════════════════════ */
+let weddingDateTime = null;
+
+function updateCountdown() {
+  if (!weddingDateTime) {
+    // If date not set yet, show zeros
+    document.getElementById('days').textContent = '0';
+    document.getElementById('hours').textContent = '0';
+    document.getElementById('minutes').textContent = '0';
+    document.getElementById('seconds').textContent = '0';
+    return;
+  }
+
+  const weddingDate = new Date(weddingDateTime).getTime();
+  const now = new Date().getTime();
+  const diff = weddingDate - now;
+
+  if (diff <= 0) {
+    // Wedding has started or passed
+    document.getElementById('days').textContent = '0';
+    document.getElementById('hours').textContent = '0';
+    document.getElementById('minutes').textContent = '0';
+    document.getElementById('seconds').textContent = '0';
+    return;
+  }
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+  document.getElementById('days').textContent = String(days).padStart(2, '0');
+  document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+  document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+  document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+}
+
+// Start countdown interval (updates will begin once data loads)
+setInterval(updateCountdown, 1000);
 </script>
 </body>
 </html>

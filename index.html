@@ -106,6 +106,49 @@
     }
     .open-btn svg { width: 12px; height: 12px; fill: currentColor; }
 
+    /* ── Background music control ── */
+    .music-toggle {
+      position: fixed;
+      right: clamp(18px, 4vw, 34px);
+      bottom: clamp(18px, 4vw, 34px);
+      z-index: 8500;
+      width: 64px; height: 64px;
+      display: grid; place-items: center;
+      color: var(--night-2);
+      background: rgba(242,223,192,0.9);
+      border: 1px solid rgba(255,255,255,0.7);
+      border-radius: 50%;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.32), inset 0 0 0 1px rgba(255,200,50,0.12);
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px) scale(0.92);
+      transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.4s ease,
+                  color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+    .music-toggle.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+    .music-toggle:hover, .music-toggle:focus-visible {
+      transform: translateY(-2px) scale(1.04);
+      outline: none;
+    }
+    .music-toggle.muted {
+      color: #fff;
+      background: rgba(196,130,154,0.92);
+      border-color: rgba(255,200,50,0.48);
+    }
+    .music-toggle svg { width: 30px; height: 30px; overflow: visible; }
+    .music-toggle .music-slash {
+      opacity: 0;
+      transform-origin: center;
+      transition: opacity 0.2s ease;
+    }
+    .music-toggle.muted .music-slash { opacity: 1; }
+
     /* ── Page wrapper ── */
     #page-wrapper { position: relative; width: 100%; }
 
@@ -557,6 +600,22 @@
   </div>
 </div>
 
+<audio id="background-music" src="./music/bgm.mp3" loop preload="auto"></audio>
+
+<button
+  class="music-toggle"
+  id="music-toggle"
+  type="button"
+  aria-label="Mute background music"
+  aria-pressed="false"
+  title="Mute background music"
+>
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path fill="currentColor" d="M22.5 3.2v17.1a5 5 0 1 1-2-4V8.5l-9 2.2v12.1a5 5 0 1 1-2-4V7.5l13-4.3Z"/>
+    <path class="music-slash" d="M5 5 27 27" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+  </svg>
+</button>
+
 <!-- ══════════════════════════════════════════
      PAGE WRAPPER
 ══════════════════════════════════════════ -->
@@ -871,9 +930,37 @@ fetch('./data.json')
 ════════════════════════════════════════════════════════ */
 const overlay = document.getElementById('intro-overlay');
 const openBtn = document.getElementById('open-btn');
+const musicToggle = document.getElementById('music-toggle');
+const backgroundMusic = document.getElementById('background-music');
+let musicMuted = false;
+
+function startMusic() {
+  backgroundMusic.volume = 0.7;
+  backgroundMusic.play().catch(() => {
+    // If playback is interrupted, the music button remains available to retry.
+    setMusicMuted(true);
+  });
+}
+
+function setMusicMuted(muted) {
+  musicMuted = muted;
+  backgroundMusic.muted = muted;
+  musicToggle.classList.toggle('muted', muted);
+  musicToggle.setAttribute('aria-pressed', String(muted));
+
+  const label = muted ? 'Play background music' : 'Mute background music';
+  musicToggle.setAttribute('aria-label', label);
+  musicToggle.title = label;
+
+  if (!muted && backgroundMusic.paused) {
+    backgroundMusic.play().catch(() => setMusicMuted(true));
+  }
+}
 
 function openSite() {
+  startMusic();
   overlay.classList.add('away');
+  musicToggle.classList.add('visible');
   document.body.classList.remove('locked');
   // Small delay lets body unlock before measuring scroll height
   requestAnimationFrame(() => {
@@ -888,6 +975,7 @@ openBtn.addEventListener('click', openSite);
 openBtn.addEventListener('keydown', e => {
   if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSite(); }
 });
+musicToggle.addEventListener('click', () => setMusicMuted(!musicMuted));
 
 /* ════════════════════════════════════════════════════════
    LIGHT STRING — one continuous SVG wire, Catmull-Rom spline
